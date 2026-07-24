@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Company — Agência de Marketing Digital Especialista em Hotelaria</title>
+<meta name="description" content="Agência de marketing digital especialista em hotelaria. Landing pages, artes, social media e tráfego pago para hotéis, pousadas e Airbnbs. Fale no WhatsApp.">
+<meta property="og:title" content="Content Company — Agência de Marketing Digital Especialista em Hotelaria">
+<meta property="og:description" content="Landing pages, artes, social media e tráfego pago para hotéis, pousadas e Airbnbs venderem mais pelo canal direto.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0C09'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C6F24D'/%3E%3C/svg%3E">
+ 
+<!-- ══════════════════════════════════════════════════════════════
+     CONFIGURAÇÃO RÁPIDA
+     1) WhatsApp: número na constante WA_NUMBER (fim do arquivo). Mensagem padrão em WA_DEFAULT_MSG;
+        mensagens personalizadas por serviço ficam no atributo data-wa de cada card da seção Serviços
+     2) Busque por "PLACEHOLDER" para trocar: depoimentos, nomes de clientes, e-mail e a métrica de reservas
+     3) Fotos: Unsplash (banco gratuito). Quando tiver fotos reais de clientes, troque o src das tags <img>
+   ══════════════════════════════════════════════════════════════ -->
+ 
+<!-- Fontes do Design System (tokens/fonts.css) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+ 
+<style>
+/* ════════════════════════════════════════════
+   TOKENS — Bioluma Design System (verbatim)
+   ════════════════════════════════════════════ */
+:root{
+/* base */
+--bg-base:#0A0C09;
+--bg-raised:#14170F;
+--bg-glass:rgba(20,23,15,.55);
+--moss-900:#1A2412;
+--moss-700:#223018;
+/* brand + action */
+--brand:#C6F24D;
+--brand-hover:#D9FF7A;
+--brand-pressed:#A8D83A;
+--signal:#8BE84F;
+/* text */
+--text-hi:#F4F6EF;
+--text-mid:#A9B0A0;
+--text-low:#737A6C;
+/* lines + alert */
+--line:rgba(255,255,255,.08);
+--line-strong:rgba(255,255,255,.16);
+--danger:#FF6B5E;
+/* semantic */
+--surface-page:var(--bg-base);
+--surface-card:var(--bg-raised);
+--surface-glass:var(--bg-glass);
+--text-on-brand:var(--bg-base);
+--border-default:var(--line);
+--border-active:var(--line-strong);
+/* type */
+--font-display:'Archivo',sans-serif;
+--font-serif:'Instrument Serif',serif;
+--font-body:'Inter',sans-serif;
+--fs-h2:40px; --fs-h2-mobile:32px; --fs-h3:28px; --fs-h4:20px;
+--fs-body-lg:18px; --fs-body:16px; --fs-small:14px; --fs-overline:12px;
+--lh-h1:1.08; --lh-h2:1.15; --lh-h3:1.25; --lh-h4:1.35; --lh-body:1.6; --lh-small:1.55;
+--ls-h1:-0.015em; --ls-h2:-0.01em; --ls-overline:0.14em;
+/* spacing (base 8) */
+--s-05:4px; --s-1:8px; --s-15:12px; --s-2:16px; --s-3:24px; --s-4:32px;
+--s-6:48px; --s-8:64px; --s-12:96px; --s-16:128px;
+--container-max:1200px; --gutter:24px;
+/* radius + light */
+--r-sm:10px; --r-md:16px; --r-lg:24px; --r-full:999px;
+--shadow-card:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -12px rgba(0,0,0,.5);
+--glow:0 8px 24px rgba(198,242,77,.25);
+--glow-strong:0 12px 32px rgba(198,242,77,.4);
+--blur-glass:16px;
+/* motion — uma curva só */
+--ease-out:cubic-bezier(.22,1,.36,1);
+--t-micro:200ms; --t-enter:700ms; --t-stagger:100ms; --t-countup:1.2s; --t-pulse:2s;
+}
+ 
+/* ════════ Base ════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  background:var(--surface-page);
+  color:var(--text-mid);
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{color:var(--text-hi);font-family:var(--font-display)}
+img,svg{display:block}
+a{color:var(--brand);text-decoration:none;transition:color var(--t-micro) var(--ease-out)}
+a:hover{color:var(--brand-hover)}
+button{font-family:var(--font-body);cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:var(--r-sm)}
+::selection{background:rgba(198,242,77,.25);color:var(--text-hi)}
+ 
+.container{max-width:var(--container-max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.section{padding:var(--s-12) 0}
+.section--divided{border-top:1px solid var(--line)}
+ 
+/* Overline — 12px, tracking .14em, Archivo 600 */
+.overline{
+  display:inline-flex;align-items:center;gap:var(--s-1);
+  font-family:var(--font-display);font-weight:600;
+  font-size:var(--fs-overline);letter-spacing:var(--ls-overline);
+  text-transform:uppercase;color:var(--text-low);margin-bottom:var(--s-2);
+}
+.overline::before{content:"";width:24px;height:1px;background:var(--brand)}
+ 
+/* Headings de seção — Archivo 800 + uma palavra em Instrument Serif itálico */
+.h2{
+  font-size:var(--fs-h2-mobile);line-height:var(--lh-h2);
+  letter-spacing:var(--ls-h2);font-weight:800;
+}
+.accent{
+  font-family:var(--font-serif);font-style:italic;font-weight:400;
+  color:var(--brand);letter-spacing:0;
+}
+.section-head{max-width:640px;margin-bottom:var(--s-6)}
+.section-head p{margin-top:var(--s-2);font-size:var(--fs-body-lg);color:var(--text-mid)}
+ 
+/* ════════ Botões (components/core/Button) ════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-1);
+  font-family:var(--font-body);font-weight:500;
+  border-radius:var(--r-full);border:1px solid transparent;
+  transition:all var(--t-micro) var(--ease-out);
+  white-space:nowrap;
+}
+.btn--md{padding:12px 24px;font-size:16px}
+.btn--lg{padding:16px 32px;font-size:16px}
+.btn--sm{padding:8px 16px;font-size:14px}
+.btn--primary{background:var(--brand);color:var(--text-on-brand);box-shadow:var(--glow)}
+.btn--primary:hover{background:var(--brand-hover);color:var(--text-on-brand);box-shadow:var(--glow-strong);transform:translateY(-2px)}
+.btn--primary:active{background:var(--brand-pressed);transform:translateY(0)}
+.btn--secondary{background:var(--bg-raised);color:var(--text-hi);border-color:var(--line)}
+.btn--secondary:hover{color:var(--text-hi);border-color:var(--line-strong);transform:translateY(-2px)}
+.btn .ico{width:18px;height:18px;flex:none}
+ 
+/* ════════ Nav ════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  transition:background var(--t-micro) var(--ease-out),border-color var(--t-micro) var(--ease-out);
+  border-bottom:1px solid transparent;
+}
+.nav.is-scrolled{
+  background:rgba(10,12,9,.82);
+  backdrop-filter:blur(var(--blur-glass));
+  -webkit-backdrop-filter:blur(var(--blur-glass));
+  border-bottom-color:var(--line);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-hi);font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-0.01em}
+.brand:hover{color:var(--text-hi)}
+.brand__dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 12px rgba(198,242,77,.6)}
+.nav__links{display:none;align-items:center;gap:var(--s-4)}
+.nav__links a{font-size:var(--fs-small);color:var(--text-mid)}
+.nav__links a:hover{color:var(--text-hi)}
+.nav__cta{display:none}
+.nav__burger{display:inline-flex;flex-direction:column;gap:5px;padding:10px;border-radius:var(--r-sm)}
+.nav__burger span{width:20px;height:1.5px;background:var(--text-hi);border-radius:var(--r-full);transition:transform var(--t-micro) var(--ease-out),opacity var(--t-micro) var(--ease-out)}
+.nav.is-open .nav__burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav.is-open .nav__burger span:nth-child(2){opacity:0}
+.nav.is-open .nav__burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav__panel{
+  display:none;flex-direction:column;gap:var(--s-3);
+  background:var(--bg-raised);border-top:1px solid var(--line);
+  padding:var(--s-4) var(--gutter) var(--s-4);
+  box-shadow:var(--shadow-card);
+}
+.nav.is-open .nav__panel{display:flex}
+.nav__panel a{font-size:var(--fs-body);color:var(--text-mid)}
+.nav__panel a:hover{color:var(--text-hi)}
+.nav__panel .btn{align-self:flex-start}
+ 
+/* ════════ Hero ════════ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:calc(72px + var(--s-8)) 0 var(--s-8);
+  min-height:92vh;min-height:92svh;display:flex;align-items:center;
+}
+/* Atmosfera: gradiente de musgo + um único ponto de luz (bioluminescência) */
+.hero__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.85)}
+.hero__atmo{position:absolute;inset:0;pointer-events:none}
+.hero__atmo::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(52% 46% at 50% 18%, rgba(198,242,77,.12), transparent 62%),
+    linear-gradient(180deg, rgba(10,12,9,.58), rgba(10,12,9,.88) 72%, var(--bg-base));
+}
+.hero__atmo::after{
+  content:"";position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+.hero__fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg,transparent,var(--bg-base));pointer-events:none}
+.hero__inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s-3);width:100%}
+ 
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:var(--r-full);
+  font-size:12px;font-weight:500;
+  background:rgba(198,242,77,.12);color:var(--brand);
+  border:1px solid rgba(198,242,77,.3);
+}
+.badge__dot{width:6px;height:6px;border-radius:50%;background:var(--signal);animation:pulse var(--t-pulse) var(--ease-out) infinite}
+ 
+.hero__title{
+  font-size:clamp(38px,7.2vw,72px);
+  line-height:var(--lh-h1);letter-spacing:var(--ls-h1);
+  font-weight:800;max-width:840px;
+}
+.hero__sub{font-size:var(--fs-body-lg);color:var(--text-mid);max-width:560px}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:var(--s-2);justify-content:center;margin-top:var(--s-05)}
+.hero__micro{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);justify-content:center;font-size:13px;color:var(--text-low)}
+.hero__micro span{display:inline-flex;align-items:center;gap:6px}
+.hero__micro .ico{width:14px;height:14px;color:var(--brand)}
+ 
+.hero__stats{
+  display:grid;grid-template-columns:1fr;gap:var(--s-3);
+  width:100%;max-width:820px;margin-top:var(--s-6);
+  padding-top:var(--s-4);border-top:1px solid var(--line);
+}
+.stat{display:flex;flex-direction:column;gap:2px;align-items:center}
+.stat__n{
+  font-family:var(--font-display);font-weight:800;color:var(--text-hi);
+  font-size:32px;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;
+}
+.stat__l{font-size:13px;color:var(--text-low)}
+ 
+/* ════════ Faixa de confiança ════════ */
+.trusted{padding:var(--s-6) 0 var(--s-8);text-align:center}
+.trusted__label{
+  font-family:var(--font-display);font-weight:600;font-size:var(--fs-overline);
+  letter-spacing:var(--ls-overline);text-transform:uppercase;
+  color:var(--text-low);margin-bottom:var(--s-3);
+}
+.trusted__row{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2) var(--s-6);color:var(--text-low);font-weight:600;font-size:15px}
+.trusted__row span{opacity:.85;transition:color var(--t-micro) var(--ease-out)}
+.trusted__row span:hover{color:var(--text-mid)}
+ 
+/* ════════ Serviços ════════ */
+.services__grid{display:grid;grid-template-columns:1fr;gap:var(--s-3)}
+.card{
+  background:var(--surface-card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:var(--s-4);
+  box-shadow:var(--shadow-card);
+  transition:transform var(--t-micro) var(--ease-out),border-color var(--t-micro) var(--ease-out);
+  display:flex;flex-direction:column;gap:var(--s-2);
+}
+.card:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.card__icon{
+  width:44px;height:44px;border-radius:var(--r-sm);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--brand);background:var(--bg-base);
+}
+.card__icon .ico{width:20px;height:20px}
+.card h4{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.card p{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--text-mid)}
+.card__link{
+  margin-top:auto;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.card__link .ico{width:14px;height:14px;transition:transform var(--t-micro) var(--ease-out)}
+.card__link:hover .ico{transform:translateX(3px)}
+ 
+/* ════════ Como funciona — o fio de luz (assinatura) ════════ */
+.steps__wrap{position:relative;max-width:720px}
+.steps__svg{
+  position:absolute;left:21px;top:0;height:100%;width:2px;
+  display:none; /* aparece no desktop; no mobile a linha é estática via CSS */
+}
+.steps__svg line{stroke:var(--brand);stroke-width:2;filter:drop-shadow(0 0 6px rgba(198,242,77,.55))}
+.steps__rail{position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--line)}
+.step{
+  position:relative;
+  padding:0 0 var(--s-6) var(--s-8);
+}
+.step:last-child{padding-bottom:0}
+.step__node{
+  position:absolute;left:10px;top:2px;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--bg-base);border:1px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--t-micro) var(--ease-out),box-shadow var(--t-micro) var(--ease-out);
+}
+.step__node::after{
+  content:"";width:8px;height:8px;border-radius:50%;
+  background:var(--text-low);
+  transition:background var(--t-micro) var(--ease-out);
+}
+.step.is-lit .step__node{border-color:var(--brand);box-shadow:0 0 14px rgba(198,242,77,.45)}
+.step.is-lit .step__node::after{background:var(--brand)}
+.step__num{
+  font-family:var(--font-display);font-weight:600;
+  font-size:var(--fs-overline);letter-spacing:var(--ls-overline);
+  color:var(--text-low);transition:color var(--t-micro) var(--ease-out);
+}
+.step.is-lit .step__num{color:var(--brand)}
+.step h4{font-size:var(--fs-h4);font-weight:700;margin:4px 0 6px}
+.step p{font-size:var(--fs-small);color:var(--text-mid);max-width:480px}
+ 
+/* ════════ Faixa de imagem (nicho) ════════ */
+.band{
+  position:relative;overflow:hidden;border-top:1px solid var(--line);
+  min-height:360px;display:flex;align-items:center;
+  background:linear-gradient(160deg,var(--moss-900),var(--bg-base));
+}
+.band__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(.85)}
+.band__veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--bg-base),rgba(10,12,9,.35) 30%,rgba(10,12,9,.55) 70%,var(--bg-base));
+}
+.band__inner{position:relative;text-align:center;padding-top:var(--s-12);padding-bottom:var(--s-12)}
+.band__quote{
+  font-family:var(--font-display);font-weight:800;color:var(--text-hi);
+  font-size:clamp(26px,4.6vw,40px);letter-spacing:var(--ls-h2);line-height:var(--lh-h2);
+}
+.band__by{display:block;margin-top:var(--s-2);font-size:13px;color:var(--text-mid)}
+ 
+/* ════════ Benefícios ════════ */
+.benefits{display:grid;grid-template-columns:1fr;gap:var(--s-6)}
+.benefits__list{display:flex;flex-direction:column}
+.benefit{
+  display:flex;gap:var(--s-3);align-items:flex-start;
+  padding:var(--s-3) 0;border-bottom:1px solid var(--line);
+}
+.benefit:first-child{border-top:1px solid var(--line)}
+.benefit__icon{
+  flex:none;width:40px;height:40px;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:var(--surface-card);
+  display:flex;align-items:center;justify-content:center;color:var(--brand);
+}
+.benefit__icon .ico{width:18px;height:18px}
+.benefit h4{font-size:16px;font-weight:700;margin-bottom:4px}
+.benefit p{font-size:var(--fs-small);color:var(--text-mid)}
+ 
+/* ════════ Sobre ════════ */
+.about{display:grid;grid-template-columns:1fr;gap:var(--s-6);align-items:start}
+.about__body p{margin-bottom:var(--s-3)}
+.pillars{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-4)}
+.pillar{display:flex;gap:var(--s-2);align-items:baseline}
+.pillar__num{
+  font-family:var(--font-display);font-weight:600;font-size:var(--fs-overline);
+  letter-spacing:var(--ls-overline);color:var(--text-low);flex:none;width:28px;
+}
+.pillar h4{font-size:16px;font-weight:700;display:inline;margin-right:8px}
+.pillar p{display:inline;font-size:var(--fs-small);color:var(--text-mid)}
+.manifesto{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  background:linear-gradient(160deg,var(--moss-900),var(--moss-700) 55%,var(--bg-base));
+  min-height:360px;display:flex;align-items:flex-end;
+  box-shadow:var(--shadow-card);
+}
+.manifesto__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(.85)}
+.manifesto::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(60% 50% at 70% 24%, rgba(198,242,77,.14), transparent 60%),
+    linear-gradient(180deg, rgba(10,12,9,.12), rgba(10,12,9,.6) 85%);
+}
+.manifesto__glass{
+  position:relative;z-index:2;margin:var(--s-3);padding:var(--s-4);
+  background:var(--surface-glass);
+  backdrop-filter:blur(var(--blur-glass));
+  -webkit-backdrop-filter:blur(var(--blur-glass));
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-card);
+  width:calc(100% - var(--s-6));
+}
+.manifesto__quote{
+  font-family:var(--font-display);font-weight:800;color:var(--text-hi);
+  font-size:clamp(24px,3.4vw,32px);line-height:var(--lh-h3);letter-spacing:var(--ls-h2);
+}
+.manifesto__quote .accent{font-size:1.06em}
+.manifesto__by{margin-top:var(--s-2);font-size:13px;color:var(--text-low)}
+ 
+/* ════════ Depoimentos ════════ */
+.quotes__grid{display:grid;grid-template-columns:1fr;gap:var(--s-3)}
+.quote{gap:var(--s-2)}
+.quote__stars{display:flex;gap:3px;color:var(--brand)}
+.quote__stars .ico{width:15px;height:15px}
+.quote__text{font-size:var(--fs-small);color:var(--text-mid);line-height:var(--lh-small)}
+.quote__meta{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.quote__who b{display:block;color:var(--text-hi);font-weight:600;font-size:var(--fs-small)}
+.quote__who span{font-size:12px;color:var(--text-low)}
+.quote__result{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:var(--r-full);font-size:12px;font-weight:500;
+  background:rgba(198,242,77,.12);color:var(--brand);border:1px solid rgba(198,242,77,.3);
+}
+ 
+/* ════════ FAQ ════════ */
+.faq{max-width:760px}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__item:first-of-type{border-top:1px solid var(--line)}
+.faq__q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);
+  padding:var(--s-3) 0;text-align:left;
+  color:var(--text-hi);font-family:var(--font-display);font-weight:600;font-size:17px;
+  transition:color var(--t-micro) var(--ease-out);
+}
+.faq__q:hover{color:var(--brand)}
+.faq__chev{flex:none;width:18px;height:18px;color:var(--text-low);transition:transform var(--t-micro) var(--ease-out),color var(--t-micro) var(--ease-out)}
+.faq__item.is-open .faq__chev{transform:rotate(180deg);color:var(--brand)}
+.faq__a{
+  max-height:0;overflow:hidden;
+  transition:max-height var(--t-micro) var(--ease-out);
+}
+.faq__a p{padding:0 0 var(--s-3);font-size:var(--fs-small);color:var(--text-mid);max-width:640px}
+ 
+/* ════════ CTA Final ════════ */
+.final{position:relative;overflow:hidden;text-align:center;padding:var(--s-16) 0}
+.final__atmo{position:absolute;inset:0;pointer-events:none}
+.final__atmo::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(46% 42% at 50% 34%, rgba(198,242,77,.12), transparent 60%),
+    radial-gradient(80% 80% at 50% 110%, var(--moss-900), transparent 60%);
+}
+.final__inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--s-3)}
+.final__dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 18px rgba(198,242,77,.7);animation:pulse var(--t-pulse) var(--ease-out) infinite}
+.final__title{font-size:clamp(30px,5.4vw,48px);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);font-weight:800;max-width:680px}
+.final__sub{max-width:520px;color:var(--text-mid)}
+.final__micro{font-size:13px;color:var(--text-low)}
+ 
+/* ════════ Footer ════════ */
+.footer{border-top:1px solid var(--line);padding:var(--s-8) 0 var(--s-4)}
+.footer__grid{display:grid;grid-template-columns:1fr;gap:var(--s-4)}
+.footer__about p{margin-top:var(--s-2);font-size:var(--fs-small);color:var(--text-low);max-width:320px}
+.footer__col h4{font-size:13px;font-weight:600;color:var(--text-hi);margin-bottom:var(--s-2);font-family:var(--font-display)}
+.footer__col a{display:block;font-size:var(--fs-small);color:var(--text-mid);padding:5px 0}
+.footer__col a:hover{color:var(--text-hi)}
+.footer__base{
+  margin-top:var(--s-6);padding-top:var(--s-3);border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:var(--s-1);
+  font-size:12px;color:var(--text-low);
+}
+ 
+/* ════════ WhatsApp flutuante ════════ */
+.wa-float{
+  position:fixed;right:var(--s-2);bottom:var(--s-2);z-index:55;
+  width:56px;height:56px;border-radius:var(--r-full);
+  background:var(--brand);color:var(--text-on-brand);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--glow);
+  opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity var(--t-micro) var(--ease-out),transform var(--t-micro) var(--ease-out),background var(--t-micro) var(--ease-out),box-shadow var(--t-micro) var(--ease-out);
+}
+.wa-float.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.wa-float:hover{background:var(--brand-hover);color:var(--text-on-brand);box-shadow:var(--glow-strong)}
+.wa-float .ico{width:26px;height:26px}
+ 
+/* ════════ Animações ambientes ════════ */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+ 
+/* ════════ Breakpoints (mobile-first) ════════ */
+@media (min-width:640px){
+  .hero__stats{grid-template-columns:repeat(3,1fr)}
+  .stat{position:relative}
+  .stat + .stat::before{content:"";position:absolute;left:calc(var(--s-15) * -1);top:8%;bottom:8%;width:1px;background:var(--line)}
+  .services__grid{grid-template-columns:repeat(2,1fr)}
+  .quotes__grid{grid-template-columns:repeat(2,1fr)}
+  .footer__grid{grid-template-columns:1.4fr 1fr 1fr}
+  .footer__base{flex-direction:row;justify-content:space-between}
+}
+@media (min-width:768px){
+  .steps__svg{display:block}
+  .h2{font-size:var(--fs-h2)}
+  .benefits{grid-template-columns:1fr 1.2fr}
+  .benefits__head{position:sticky;top:120px}
+  .about{grid-template-columns:1.1fr 1fr}
+}
+@media (min-width:900px){
+  .nav__links{display:flex}
+  .nav__cta{display:inline-flex}
+  .nav__burger{display:none}
+  .nav__panel{display:none !important}
+}
+@media (min-width:1024px){
+  .services__grid{grid-template-columns:repeat(3,1fr)}
+  .quotes__grid{grid-template-columns:repeat(3,1fr)}
+  .section{padding:var(--s-16) 0}
+}
+ 
+/* ════════ Movimento reduzido ════════ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+ 
+<!-- ═══ Sprite de ícones (traço fino, estilo Lucide) ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-clapper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-star-fill" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+  </defs>
+</svg>
+ 
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#topo" class="brand" aria-label="Content Company — início">
+      <span class="brand__dot" aria-hidden="true"></span>
+      Content Company
+    </a>
+    <nav class="nav__links" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="https://wa.me/5531997252533?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20diagn%C3%B3stico%20da%20presen%C3%A7a%20digital%20do%20meu%20hotel%20e%20entender%20quais%20oportunidades%20existem%20para%20aumentar%20minhas%20reservas." data-wa>
+      <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      Falar no WhatsApp
+    </a>
+    <button class="nav__burger" id="navBurger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navPanel">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__panel" id="navPanel">
+    <a href="#servicos">Serviços</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn--primary btn--md" href="https://wa.me/5531997252533?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20diagn%C3%B3stico%20da%20presen%C3%A7a%20digital%20do%20meu%20hotel%20e%20entender%20quais%20oportunidades%20existem%20para%20aumentar%20minhas%20reservas." data-wa>
+      <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      Falar no WhatsApp
+    </a>
+  </div>
+</header>
+ 
+<main id="topo">
+ 
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <img class="hero__photo" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&amp;w=1920&amp;auto=format&amp;fit=crop" alt="" aria-hidden="true" fetchpriority="high" onerror="this.remove()">
+  <div class="hero__atmo" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <span class="badge" data-hero>
+      <span class="badge__dot" aria-hidden="true"></span>
+      Nunca mais pare de vender!
+    </span>
+    <h1 class="hero__title" data-hero>
+      Agência de Marketing Digital<br>Especialista em <span class="accent">Hotelaria</span>
+    </h1>
+    <p class="hero__sub" data-hero>
+      Landing pages, artes, social media e tráfego pago feitos por quem entende de hospedagem.
+      Sua marca forte, seu canal vendendo — sem depender só de intermediário.
+    </p>
+    <div class="hero__ctas" data-hero>
+      <a class="btn btn--primary btn--lg" href="https://wa.me/5531997252533?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20diagn%C3%B3stico%20da%20presen%C3%A7a%20digital%20do%20meu%20hotel%20e%20entender%20quais%20oportunidades%20existem%20para%20aumentar%20minhas%20reservas." data-wa>
+        <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn btn--secondary btn--lg" href="#servicos">Ver serviços</a>
+    </div>
+    <div class="hero__micro" data-hero>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Resposta em até 2h úteis</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Atendimento em todo o Brasil</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Clientes 100% satisfeitos</span>
+    </div>
+    <div class="hero__stats" data-hero>
+      <div class="stat">
+        <span class="stat__n"><span class="count" data-to="40">0</span>+</span>
+        <span class="stat__l">clientes ativos</span>
+      </div>
+      <!-- PLACEHOLDER: confirme esta métrica ou troque por outro resultado real seu -->
+      <div class="stat">
+        <span class="stat__n">+<span class="count" data-to="38">0</span>%</span>
+        <span class="stat__l">de reservas diretas em 6 meses, na média</span>
+      </div>
+      <div class="stat">
+        <span class="stat__n"><span class="count" data-to="5">0</span>+</span>
+        <span class="stat__l">anos no Marketing Digital</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero__fade" aria-hidden="true"></div>
+</section>
+ 
+<!-- ═══════════════════ CONFIANÇA ═══════════════════ -->
+<section class="trusted">
+  <div class="container" data-reveal>
+    <div class="trusted__label">Hospedagens que confiam na Content Company</div>
+    <!-- PLACEHOLDER: troque pelos nomes ou logos dos seus clientes reais -->
+    <div class="trusted__row">
+      <span>Pousada Serra Alta</span>
+      <span>Hotel Mirante</span>
+      <span>Chalés do Vale</span>
+      <span>Refúgio da Mata</span>
+      <span>Villa Horizonte</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════ SERVIÇOS ═══════════════════ -->
+<section class="section section--divided" id="servicos">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="overline">Serviços</span>
+      <h2 class="h2">Tudo que a sua hospedagem precisa para <span class="accent">vender</span>.</h2>
+      <p>Da landing page ao anúncio que converte: um time só, um contrato só, uma meta só — reserva no seu canal.</p>
+    </div>
+    <div class="services__grid">
+ 
+      <article class="card" data-reveal>
+        <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg></div>
+        <h4>Criação de landing pages</h4>
+        <p>Páginas de conversão para campanhas, pacotes e alta temporada. O hóspede clica no anúncio e cai direto no botão de reserva — sem distração.</p>
+        <a class="card__link" href="https://wa.me/5531997252533?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Content%20Company%20e%20quero%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20uma%20landing%20page%20para%20a%20minha%20hospedagem." data-wa="Olá! Vim pelo site da Content Company e quero saber mais sobre a criação de uma landing page para a minha hospedagem.">
+          Falar sobre este serviço <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </article>
+ 
+      <article class="card" data-reveal>
+        <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg></div>
+        <h4>Artes para panfletos e cartões</h4>
+        <p>Panfletos, cartões de visita e materiais de balcão com a identidade da sua marca. Papel bem feito também vende — na recepção, na feira e na rua.</p>
+        <a class="card__link" href="https://wa.me/5531997252533?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Content%20Company%20e%20quero%20saber%20mais%20sobre%20artes%20para%20panfletos%20e%20cart%C3%B5es%20de%20visita%20da%20minha%20hospedagem." data-wa="Olá! Vim pelo site da Content Company e quero saber mais sobre artes para panfletos e cartões de visita da minha hospedagem.">
+          Falar sobre este serviço <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </article>
+ 
+      <article class="card" data-reveal>
+        <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></div>
+        <h4>Gestão de social media</h4>
+        <p>Calendário editorial, legendas, stories e interação diária com a voz da sua marca. Constância que constrói desejo — e lista de espera.</p>
+        <a class="card__link" href="https://wa.me/5531997252533?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Content%20Company%20e%20quero%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20social%20media%20da%20minha%20hospedagem." data-wa="Olá! Vim pelo site da Content Company e quero saber mais sobre a gestão de social media da minha hospedagem.">
+          Falar sobre este serviço <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </article>
+ 
+      <article class="card" data-reveal>
+        <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg></div>
+        <h4>Tráfego pago</h4>
+        <p>Meta Ads e Google Ads para colocar sua hospedagem na frente de quem já está escolhendo destino. Verba com meta de reserva, não de curtida.</p>
+        <a class="card__link" href="https://wa.me/5531997252533?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Content%20Company%20e%20quero%20saber%20mais%20sobre%20tr%C3%A1fego%20pago%20%28Meta%20e%20Google%20Ads%29%20para%20a%20minha%20hospedagem." data-wa="Olá! Vim pelo site da Content Company e quero saber mais sobre tráfego pago (Meta e Google Ads) para a minha hospedagem.">
+          Falar sobre este serviço <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </article>
+ 
+      <article class="card" data-reveal>
+        <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h4>Site e reserva direta</h4>
+        <p>Site completo e rápido, com botão de reserva e WhatsApp em um toque. A landing page vende a campanha; o site sustenta a marca o ano inteiro.</p>
+        <a class="card__link" href="https://wa.me/5531997252533?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Content%20Company%20e%20quero%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20site%20com%20reserva%20direta%20para%20a%20minha%20hospedagem." data-wa="Olá! Vim pelo site da Content Company e quero saber mais sobre a criação de site com reserva direta para a minha hospedagem.">
+          Falar sobre este serviço <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </article>
+ 
+      <article class="card" data-reveal>
+        <div class="card__icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></div>
+        <h4>Reputação e avaliações</h4>
+        <p>Gestão de respostas no Google, Booking e TripAdvisor. Cada avaliação respondida vira prova social — e nota que sobe vira diária que sobe.</p>
+        <a class="card__link" href="https://wa.me/5531997252533?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Content%20Company%20e%20quero%20saber%20mais%20sobre%20gest%C3%A3o%20de%20reputa%C3%A7%C3%A3o%20e%20avalia%C3%A7%C3%B5es%20da%20minha%20hospedagem." data-wa="Olá! Vim pelo site da Content Company e quero saber mais sobre gestão de reputação e avaliações da minha hospedagem.">
+          Falar sobre este serviço <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </article>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════ COMO FUNCIONA — o fio de luz ═══════════ -->
+<section class="section section--divided" id="como-funciona">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="overline">Como funciona</span>
+      <h2 class="h2">Do primeiro post à reserva <span class="accent">confirmada</span>.</h2>
+      <p>Um processo em quatro etapas. A luz percorre o caminho do seu hóspede — do descobrir ao reservar.</p>
+    </div>
+ 
+    <div class="steps__wrap" id="stepsWrap">
+      <div class="steps__rail" aria-hidden="true"></div>
+      <svg class="steps__svg" id="stepsSvg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 2 100">
+        <line id="stepsLine" x1="1" y1="0" x2="1" y2="100" />
+      </svg>
+ 
+      <div class="step" data-reveal>
+        <span class="step__node" aria-hidden="true"></span>
+        <span class="step__num">01 — Diagnóstico</span>
+        <h4>Entendemos onde a reserva escapa</h4>
+        <p>Auditoria do seu Instagram, das suas OTAs e do seu site. Em até 5 dias úteis você recebe um plano claro, com prioridades e metas.</p>
+      </div>
+ 
+      <div class="step" data-reveal>
+        <span class="step__node" aria-hidden="true"></span>
+        <span class="step__num">02 — Produção</span>
+        <h4>Criamos o banco de conteúdo</h4>
+        <p>Com as fotos do seu acervo e a identidade da sua marca, criamos artes, posts, criativos de anúncio e páginas — material para 90 dias de publicação e campanha.</p>
+      </div>
+ 
+      <div class="step" data-reveal>
+        <span class="step__node" aria-hidden="true"></span>
+        <span class="step__num">03 — Distribuição</span>
+        <h4>Colocamos sua marca na frente do hóspede</h4>
+        <p>Publicação constante, impulsionamento e campanhas no Meta e no Google — sempre apontando para a sua landing page, o seu WhatsApp e o seu motor de reserva.</p>
+      </div>
+ 
+      <div class="step" data-reveal>
+        <span class="step__node" aria-hidden="true"></span>
+        <span class="step__num">04 — Otimização</span>
+        <h4>Medimos, ajustamos, escalamos</h4>
+        <p>Relatório mensal simples: o que entrou, o que converteu, o que escalar. Você decide com número na mesa, não com achismo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════ IMAGEM — o nicho em cena ═══════════ -->
+<section class="band">
+  <img class="band__photo" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Piscina de hotel vista de cima" loading="lazy" decoding="async" onerror="this.remove()">
+  <div class="band__veil" aria-hidden="true"></div>
+  <div class="container band__inner" data-reveal>
+    <p class="band__quote">Hospedagem se escolhe com os <span class="accent">olhos</span>.</p>
+    <span class="band__by">— por isso a imagem vem antes do preço</span>
+  </div>
+</section>
+ 
+<!-- ═══════════════════ BENEFÍCIOS ═══════════════════ -->
+<section class="section section--divided" id="beneficios">
+  <div class="container benefits">
+    <div class="benefits__head">
+      <div class="section-head" data-reveal style="margin-bottom:0">
+        <span class="overline">Benefícios</span>
+        <h2 class="h2">Por que a hotelaria escolhe a <span class="accent">Content</span>.</h2>
+        <p>Não somos uma agência genérica que atende de dentista a hospedagem. Somos especialistas no seu negócio.</p>
+      </div>
+    </div>
+    <div class="benefits__list">
+ 
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg></div>
+        <div>
+          <h4>Só atendemos hotelaria</h4>
+          <p>Falamos de ocupação, diária média, sazonalidade e reserva direta. Você não perde tempo explicando o básico do seu negócio.</p>
+        </div>
+      </div>
+ 
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg></div>
+        <div>
+          <h4>Conteúdo que vende, não que enfeita</h4>
+          <p>Cada post, arte e anúncio nasce com um objetivo de receita. Estética é obrigação; conversão é a meta.</p>
+        </div>
+      </div>
+ 
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></div>
+        <div>
+          <h4>Um time inteiro, um contrato só</h4>
+          <p>Designer, social media, gestor de tráfego e desenvolvedor trabalhando juntos — pelo custo de uma única contratação.</p>
+        </div>
+      </div>
+ 
+      <div class="benefit" data-reveal>
+        <div class="benefit__icon"><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg></div>
+        <div>
+          <h4>Sem fidelidade</h4>
+          <p>Contrato mensal, aviso de 30 dias. A gente fica pelo resultado que entrega, não pela multa do contrato.</p>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════ SOBRE ═══════════════════ -->
+<section class="section section--divided" id="sobre">
+  <div class="container about">
+    <div class="about__body">
+      <div data-reveal>
+        <span class="overline">Sobre nós</span>
+        <h2 class="h2">Uma empresa de conteúdo com alma de <span class="accent">hotelaria</span>.</h2>
+      </div>
+      <div data-reveal style="margin-top:var(--s-3)">
+        <!-- PLACEHOLDER: personalize com a história real da empresa -->
+        <p>A Content Company nasceu de dentro da operação de hospedagem — não de uma sala de agência. Vivemos na prática o peso da comissão de OTA, a baixa temporada e o telefone que não toca.</p>
+        <p>Foi disso que veio o método: conteúdo tratado como canal de venda, com processo, calendário e meta. Hoje atendemos hotéis, pousadas e Airbnbs em todo o Brasil com um princípio simples: cada publicação precisa aproximar uma reserva.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar" data-reveal>
+          <span class="pillar__num">01</span>
+          <div><h4>Estratégia.</h4><p>Toda entrega nasce de uma meta de receita, não de uma tendência de feed.</p></div>
+        </div>
+        <div class="pillar" data-reveal>
+          <span class="pillar__num">02</span>
+          <div><h4>Estética.</h4><p>Padrão visual de marca própria — nada de banco de imagem que qualquer concorrente usa.</p></div>
+        </div>
+        <div class="pillar" data-reveal>
+          <span class="pillar__num">03</span>
+          <div><h4>Constância.</h4><p>Calendário cumprido todo mês. Marca forte é hábito, não campanha isolada.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="manifesto" data-reveal>
+      <img class="manifesto__photo" src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Quarto de hospedagem com luz aconchegante" loading="lazy" decoding="async" onerror="this.remove()">
+      <div class="manifesto__glass">
+        <p class="manifesto__quote">Conteúdo bom não enche feed.<br><span class="accent">Enche quarto.</span></p>
+        <p class="manifesto__by">— O princípio que guia tudo o que entregamos</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════ DEPOIMENTOS ═══════════════════ -->
+<section class="section section--divided" id="depoimentos">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="overline">Prova social</span>
+      <h2 class="h2">Quem já lotou com a <span class="accent">gente</span>.</h2>
+      <p>Resultados reais de quem trocou a dependência de intermediário por canal próprio.</p>
+    </div>
+    <!-- PLACEHOLDER: troque pelos seus depoimentos reais (nome, hospedagem, cidade, resultado) -->
+    <div class="quotes__grid">
+ 
+      <article class="card quote" data-reveal>
+        <div class="quote__stars" aria-label="5 de 5 estrelas">
+          <svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg>
+        </div>
+        <p class="quote__text">"Em quatro meses o WhatsApp virou nosso maior canal de reserva. A landing page do pacote de feriado se pagou na primeira semana."</p>
+        <div class="quote__meta">
+          <div class="quote__who"><b>Mariana L.</b><span>Pousada Serra Alta — Serra da Mantiqueira</span></div>
+          <span class="quote__result">+27% de reserva direta</span>
+        </div>
+      </article>
+ 
+      <article class="card quote" data-reveal>
+        <div class="quote__stars" aria-label="5 de 5 estrelas">
+          <svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg>
+        </div>
+        <p class="quote__text">"A gestão das avaliações foi virada de chave. Respostas rápidas e bem escritas, nota subindo — e a diária acompanhou."</p>
+        <div class="quote__meta">
+          <div class="quote__who"><b>Ricardo T.</b><span>Hotel Mirante — Ouro Preto</span></div>
+          <span class="quote__result">Nota 9,4 no Booking</span>
+        </div>
+      </article>
+ 
+      <article class="card quote" data-reveal>
+        <div class="quote__stars" aria-label="5 de 5 estrelas">
+          <svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star-fill"/></svg>
+        </div>
+        <p class="quote__text">"Achei que tráfego pago era queimar dinheiro. Com meta certa e criativo bom, a baixa temporada deixou de ser um problema."</p>
+        <div class="quote__meta">
+          <div class="quote__who"><b>Fernanda C.</b><span>Chalés do Vale — Monte Verde</span></div>
+          <span class="quote__result">92% de ocupação na baixa</span>
+        </div>
+      </article>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section class="section section--divided" id="faq">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="overline">FAQ</span>
+      <h2 class="h2">Perguntas <span class="accent">frequentes</span>.</h2>
+      <p>O que os donos de hospedagem mais perguntam antes de começar. Ficou dúvida? Chama no WhatsApp.</p>
+    </div>
+    <div class="faq">
+ 
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" aria-expanded="false">
+          Vocês atendem hospedagens fora da sua cidade?
+          <svg class="faq__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="faq__a"><p>Sim. Todos os serviços — landing pages, artes, social media, tráfego e reputação — são 100% remotos, para todo o Brasil. Os impressos você recebe em arquivo fechado, pronto para a gráfica da sua região.</p></div>
+      </div>
+ 
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" aria-expanded="false">
+          Preciso contratar todos os serviços de uma vez?
+          <svg class="faq__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="faq__a"><p>Não. Os planos são modulares: dá para começar só com a landing page, só com social media ou só com tráfego. No diagnóstico gratuito, indicamos por onde começar para gerar resultado mais rápido com o seu orçamento.</p></div>
+      </div>
+ 
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" aria-expanded="false">
+          Em quanto tempo vejo resultado?
+          <svg class="faq__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="faq__a"><p>Tráfego pago costuma gerar contatos nas primeiras semanas. Crescimento orgânico e reputação são construção: o padrão é sentir diferença consistente entre 60 e 90 dias. Você acompanha tudo em relatório mensal, com números — sem promessa mágica.</p></div>
+      </div>
+ 
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" aria-expanded="false">
+          De onde vêm as fotos usadas no conteúdo?
+          <svg class="faq__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="faq__a"><p>Do acervo da sua hospedagem. Nós selecionamos, tratamos e transformamos em artes, posts e páginas — e orientamos o que registrar no dia a dia para o material se manter sempre novo.</p></div>
+      </div>
+ 
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" aria-expanded="false">
+          Tem fidelidade ou multa de contrato?
+          <svg class="faq__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="faq__a"><p>Não. O contrato é mensal, com aviso prévio de 30 dias. Nossa retenção vem do resultado, não da cláusula.</p></div>
+      </div>
+ 
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" aria-expanded="false">
+          Como funciona o orçamento?
+          <svg class="faq__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="faq__a"><p>Simples: você chama no WhatsApp, fazemos um diagnóstico gratuito do seu Instagram e das suas OTAs e enviamos a proposta em até 48h úteis, com escopo e valores claros por módulo.</p></div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════ CTA FINAL ═══════════════════ -->
+<section class="final section--divided" id="contato">
+  <div class="final__atmo" aria-hidden="true"></div>
+  <div class="container final__inner">
+    <span class="final__dot" data-reveal aria-hidden="true"></span>
+    <h2 class="final__title" data-reveal>Sua próxima alta temporada começa com um <span class="accent">post</span>.</h2>
+    <p class="final__sub" data-reveal>Chame agora no WhatsApp e receba um diagnóstico gratuito do seu Instagram e das suas OTAs. Sem compromisso, sem enrolação.</p>
+    <a class="btn btn--primary btn--lg" data-reveal href="https://wa.me/5531997252533?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20diagn%C3%B3stico%20da%20presen%C3%A7a%20digital%20do%20meu%20hotel%20e%20entender%20quais%20oportunidades%20existem%20para%20aumentar%20minhas%20reservas." data-wa>
+      <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      Chamar no WhatsApp agora
+    </a>
+    <span class="final__micro" data-reveal>Resposta em até 2h úteis · Diagnóstico gratuito · Sem fidelidade</span>
+  </div>
+</section>
+ 
+</main>
+ 
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a href="#topo" class="brand"><span class="brand__dot" aria-hidden="true"></span>Content Company</a>
+        <p>Conteúdo, tráfego e reputação para hotéis, pousadas e Airbnbs que querem vender pelo próprio canal.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navegue</h4>
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h4>Fale com a gente</h4>
+        <a href="https://wa.me/5531997252533?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20diagn%C3%B3stico%20da%20presen%C3%A7a%20digital%20do%20meu%20hotel%20e%20entender%20quais%20oportunidades%20existem%20para%20aumentar%20minhas%20reservas." data-wa>WhatsApp</a>
+        <a href="https://www.instagram.com/contentcompanybr/" target="_blank" rel="noopener">Instagram</a>
+        <!-- PLACEHOLDER: troque pelo seu e-mail real -->
+        <a href="mailto:contato@contentcompany.com.br">contato@contentcompany.com.br</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© <span id="year">2026</span> Content Company. Todos os direitos reservados.</span>
+      <span>CNPJ 65.390.326/0001-18 · Feito para hotelaria.</span>
+    </div>
+  </div>
+</footer>
+ 
+<!-- WhatsApp flutuante -->
+<a class="wa-float" id="waFloat" href="https://wa.me/5531997252533?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20diagn%C3%B3stico%20da%20presen%C3%A7a%20digital%20do%20meu%20hotel%20e%20entender%20quais%20oportunidades%20existem%20para%20aumentar%20minhas%20reservas." data-wa aria-label="Conversar no WhatsApp">
+  <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+ 
+<!-- SEO: FAQ estruturado -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Vocês atendem hospedagens fora da sua cidade?","acceptedAnswer":{"@type":"Answer","text":"Sim. Todos os serviços — landing pages, artes, social media, tráfego e reputação — são 100% remotos, para todo o Brasil. Os impressos são entregues em arquivo pronto para gráfica."}},
+{"@type":"Question","name":"Preciso contratar todos os serviços de uma vez?","acceptedAnswer":{"@type":"Answer","text":"Não. Os planos são modulares: dá para começar só com a landing page, só com social media ou só com tráfego pago."}},
+{"@type":"Question","name":"Em quanto tempo vejo resultado?","acceptedAnswer":{"@type":"Answer","text":"Tráfego pago costuma gerar contatos nas primeiras semanas. Crescimento orgânico e reputação mostram diferença consistente entre 60 e 90 dias."}},
+{"@type":"Question","name":"Tem fidelidade ou multa de contrato?","acceptedAnswer":{"@type":"Answer","text":"Não. O contrato é mensal, com aviso prévio de 30 dias."}}
+]}
+</script>
+ 
+<!-- GSAP + ScrollTrigger + CustomEase -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+ 
+<script>
+/* ══════════════════════════════════════════════
+   CONFIGURAÇÃO — troque aqui o número do WhatsApp
+   Formato: código do país + DDD + número, só dígitos
+   ══════════════════════════════════════════════ */
+const WA_NUMBER = "5531997252533";
+const WA_DEFAULT_MSG = "Olá! Gostaria de solicitar um diagnóstico da presença digital do meu hotel e entender quais oportunidades existem para aumentar minhas reservas.";
+ 
+/* Todos os CTAs vão para o WhatsApp.
+   Botões com data-wa="mensagem" (cards de Serviços) usam a mensagem personalizada do serviço;
+   os demais usam a mensagem padrão de diagnóstico. */
+document.querySelectorAll('[data-wa]').forEach(a => {
+  const custom = a.getAttribute('data-wa');
+  const msg = custom && custom.trim() ? custom : WA_DEFAULT_MSG;
+  a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  a.target = '_blank';
+  a.rel = 'noopener';
+});
+ 
+/* ═══════ Estado base (funciona mesmo sem GSAP) ═══════ */
+const nav = document.getElementById('nav');
+const waFloat = document.getElementById('waFloat');
+const burger = document.getElementById('navBurger');
+document.getElementById('year').textContent = new Date().getFullYear();
+ 
+function onScrollBase(){
+  nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  waFloat.classList.toggle('is-visible', window.scrollY > 520);
+}
+window.addEventListener('scroll', onScrollBase, { passive:true });
+onScrollBase();
+ 
+/* Menu mobile */
+burger.addEventListener('click', () => {
+  const open = nav.classList.toggle('is-open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+document.querySelectorAll('.nav__panel a').forEach(a =>
+  a.addEventListener('click', () => {
+    nav.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  })
+);
+ 
+/* FAQ acordeão (acessível, um aberto por vez) */
+const faqItems = document.querySelectorAll('.faq__item');
+faqItems.forEach(item => {
+  const q = item.querySelector('.faq__q');
+  const a = item.querySelector('.faq__a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('is-open');
+    faqItems.forEach(i => {
+      i.classList.remove('is-open');
+      i.querySelector('.faq__q').setAttribute('aria-expanded', 'false');
+      i.querySelector('.faq__a').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('is-open');
+      q.setAttribute('aria-expanded', 'true');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+ 
+/* ═══════ Animações (GSAP) — respeitando o Design System ═══════
+   · uma curva só: cubic-bezier(.22,1,.36,1)
+   · entradas: fade + 24px pra cima, 700ms, stagger 100ms, uma vez só
+   · números: count-up em 1.2s
+   · assinatura: o fio de luz percorre "Como funciona" (só no desktop)
+   · prefers-reduced-motion e telas pequenas: animações simplificadas
+*/
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+function setCountsFinal(){
+  document.querySelectorAll('.count').forEach(el => {
+    const dec = parseInt(el.dataset.dec || '0', 10);
+    el.textContent = parseFloat(el.dataset.to).toFixed(dec).replace('.', ',');
+  });
+}
+ 
+if (window.gsap && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  let EASE = 'power3.out';
+  try { CustomEase.create('bioluma', '.22,1,.36,1'); EASE = 'bioluma'; } catch(e){}
+ 
+  /* Entrada do hero (sequência de carregamento) */
+  const heroEls = gsap.utils.toArray('[data-hero]');
+  gsap.set(heroEls, { autoAlpha: 0, y: 24 });
+  gsap.to(heroEls, { autoAlpha: 1, y: 0, duration: .7, ease: EASE, stagger: .1, delay: .15 });
+ 
+  /* Reveals no scroll — uma vez só */
+  const revealEls = gsap.utils.toArray('[data-reveal]');
+  gsap.set(revealEls, { autoAlpha: 0, y: 24 });
+  ScrollTrigger.batch(revealEls, {
+    start: 'top 88%',
+    once: true,
+    onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, duration: .7, ease: EASE, stagger: .1 })
+  });
+ 
+  /* Count-up dos números (1.2s) */
+  document.querySelectorAll('.count').forEach(el => {
+    const to = parseFloat(el.dataset.to);
+    const dec = parseInt(el.dataset.dec || '0', 10);
+    const obj = { v: 0 };
+    ScrollTrigger.create({
+      trigger: el, start: 'top 90%', once: true,
+      onEnter: () => gsap.to(obj, {
+        v: to, duration: 1.2, ease: EASE,
+        onUpdate: () => { el.textContent = obj.v.toFixed(dec).replace('.', ','); }
+      })
+    });
+  });
+ 
+  /* Assinatura: fio de luz — só em telas >= 768px (mobile fica leve) */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 768px)', () => {
+    const wrap = document.getElementById('stepsWrap');
+    const line = document.getElementById('stepsLine');
+    if (!wrap || !line) return;
+ 
+    const len = 100; /* viewBox normalizado */
+    gsap.set(line, { attr: { 'stroke-dasharray': len, 'stroke-dashoffset': len } });
+ 
+    const draw = gsap.to(line, {
+      attr: { 'stroke-dashoffset': 0 },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: wrap,
+        start: 'top 62%',
+        end: 'bottom 58%',
+        scrub: 0.6
+      }
+    });
+ 
+    /* Cada etapa acende quando a luz passa */
+    const stepTriggers = gsap.utils.toArray('.step').map(step =>
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 62%',
+        toggleClass: { targets: step, className: 'is-lit' }
+      })
+    );
+ 
+    return () => { draw.scrollTrigger && draw.scrollTrigger.kill(); stepTriggers.forEach(t => t.kill()); };
+  });
+ 
+  /* Mobile: sem fio animado — etapas acendem no reveal padrão */
+  mm.add('(max-width: 767px)', () => {
+    const stepTriggers = gsap.utils.toArray('.step').map(step =>
+      ScrollTrigger.create({
+        trigger: step, start: 'top 80%', once: true,
+        onEnter: () => step.classList.add('is-lit')
+      })
+    );
+    return () => stepTriggers.forEach(t => t.kill());
+  });
+ 
+} else {
+  /* Sem GSAP ou com movimento reduzido: tudo visível, números finais, etapas acesas */
+  setCountsFinal();
+  document.querySelectorAll('.step').forEach(s => s.classList.add('is-lit'));
+}
+</script>
+</body>
+</html>
